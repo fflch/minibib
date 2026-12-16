@@ -29,4 +29,8 @@ Route::get('logs', '\Rap2hpoutre\LaravelLogViewer\LogViewerController@index')->m
 
 Route::get('/statistics/excel/materiais', [StatisticController::class, 'exportarMaterial']);
 Route::get('/statistics/excel/exemplares', [StatisticController::class, 'exportarExemplares']);
-Route::get('/statistics/excel/materiais_completos', [StatisticController::class, 'exportarMateriaisCompletos']); 
+Route::get('/statistics/excel/materiais_completos', [StatisticController::class, 'exportarMateriaisCompletos']);
+
+// O pacote senhaunica-socialite registra Route::resource('users'), mas não tem create/edit.
+Route::get('users/create', fn () => abort(404));
+Route::get('users/{user}/edit', fn () => abort(404));
