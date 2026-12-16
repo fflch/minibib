@@ -20,7 +20,7 @@ class StatisticTest extends DuskTestCase
                     ->waitForText('Usuário')
                     ->type('#loginUsuario', '11111')
                     ->press('Login')
-                    ->AssertSee('Sair')
+                    ->waitForText('Sair')
 
                 //Criando Records e exemplares para testar a geração de excel
 
